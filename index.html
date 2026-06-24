@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Николай — Разработка ИИ-решений и веб-сервисов</title>
+    <meta name="description" content="Портфолио Николая: сайты, PWA-приложения и мультиагентные ИИ-системы на базе Claude AI. Проекты для здоровья, бизнеса и автоматизации.">
+    <meta property="og:title" content="Николай — Разработка ИИ-решений и веб-сервисов">
+    <meta property="og:description" content="Сайты, PWA-приложения и мультиагентные ИИ-системы. 4 проекта, 5 ИИ-агентов, 3 сайта в продакшене.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#128187;</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --bg-card: #12121a;
+            --bg-card-hover: #1a1a2e;
+            --accent: #6c63ff;
+            --accent2: #00d4aa;
+            --accent3: #ff6b6b;
+            --accent4: #ffd93d;
+            --text: #e8e8f0;
+            --text-muted: #8888a0;
+            --border: #2a2a3e;
+            --gradient1: linear-gradient(135deg, #6c63ff, #3b82f6);
+            --gradient2: linear-gradient(135deg, #00d4aa, #00b894);
+            --gradient3: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            --gradient4: linear-gradient(135deg, #ffd93d, #f0932b);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(circle at 20% 50%, rgba(108,99,255,0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0,212,170,0.06) 0%, transparent 50%),
+                radial-gradient(circle at 50% 80%, rgba(255,107,107,0.05) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .bg-grid::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(108,99,255,0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(108,99,255,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+            background: rgba(10,10,15,0.8);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            background: var(--gradient1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--text); }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: var(--text);
+            transition: 0.3s;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 64px;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 24px;
+        }
+
+        .hero-text h1 span {
+            background: var(--gradient1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-text p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 36px;
+            max-width: 480px;
+        }
+
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 36px;
+        }
+
+        .badge {
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,0.03);
+            color: var(--text-muted);
+        }
+
+        .badge.accent {
+            border-color: rgba(108,99,255,0.4);
+            color: #a5a0ff;
+            background: rgba(108,99,255,0.1);
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient1);
+            color: #fff;
+            box-shadow: 0 4px 24px rgba(108,99,255,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(108,99,255,0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.06);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--accent);
+        }
+
+        .hero-visual { position: relative; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            border-radius: 16px 16px 0 0;
+        }
+
+        .stat-card:nth-child(1)::before { background: var(--gradient1); }
+        .stat-card:nth-child(2)::before { background: var(--gradient2); }
+        .stat-card:nth-child(3)::before { background: var(--gradient3); }
+        .stat-card:nth-child(4)::before { background: var(--gradient4); }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .stat-card:nth-child(1) .stat-number { color: #6c63ff; }
+        .stat-card:nth-child(2) .stat-number { color: #00d4aa; }
+        .stat-card:nth-child(3) .stat-number { color: #ff6b6b; }
+        .stat-card:nth-child(4) .stat-number { color: #ffd93d; }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .stat-icon { font-size: 1.8rem; margin-bottom: 8px; }
+
+        section { padding: 100px 0; }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-label {
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 16px;
+            border: 1px solid;
+        }
+
+        .section-label.purple {
+            color: #a5a0ff;
+            border-color: rgba(108,99,255,0.3);
+            background: rgba(108,99,255,0.08);
+        }
+
+        .section-header h2 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .project {
+            margin-bottom: 80px;
+            scroll-margin-top: 80px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s;
+        }
+
+        .project-card:hover {
+            border-color: rgba(108,99,255,0.3);
+            box-shadow: 0 8px 48px rgba(108,99,255,0.1);
+        }
+
+        .project-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 480px;
+        }
+
+        .project-inner.reverse { direction: rtl; }
+        .project-inner.reverse > * { direction: ltr; }
+
+        .project-info {
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .project-number {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .project:nth-child(1) .project-number { color: #6c63ff; }
+        .project:nth-child(2) .project-number { color: #00d4aa; }
+        .project:nth-child(3) .project-number { color: #ff6b6b; }
+        .project:nth-child(4) .project-number { color: #ffd93d; }
+
+        .project-info h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .project-info .project-desc {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .project-result {
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.04);
+            border-left: 3px solid;
+            margin-bottom: 20px;
+            font-size: 0.88rem;
+            color: var(--text);
+        }
+
+        .project:nth-child(1) .project-result { border-color: #6c63ff; }
+        .project:nth-child(2) .project-result { border-color: #00d4aa; }
+        .project:nth-child(3) .project-result { border-color: #ff6b6b; }
+        .project:nth-child(4) .project-result { border-color: #ffd93d; }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .tag {
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            background: rgba(255,255,255,0.06);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        .project-links { display: flex; gap: 12px; }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .project:nth-child(1) .project-link.primary {
+            background: rgba(108,99,255,0.15); color: #a5a0ff; border: 1px solid rgba(108,99,255,0.3);
+        }
+        .project:nth-child(2) .project-link.primary {
+            background: rgba(0,212,170,0.15); color: #00d4aa; border: 1px solid rgba(0,212,170,0.3);
+        }
+        .project:nth-child(3) .project-link.primary {
+            background: rgba(255,107,107,0.15); color: #ff6b6b; border: 1px solid rgba(255,107,107,0.3);
+        }
+        .project:nth-child(4) .project-link.primary {
+            background: rgba(255,217,61,0.15); color: #ffd93d; border: 1px solid rgba(255,217,61,0.3);
+        }
+
+        .project-link:hover { transform: translateY(-2px); }
+
+        /* Browser mockup */
+        .project-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 28px;
+        }
+
+        .project:nth-child(1) .project-visual { background: linear-gradient(135deg, rgba(108,99,255,0.1), rgba(59,130,246,0.08)); }
+        .project:nth-child(2) .project-visual { background: linear-gradient(135deg, rgba(0,212,170,0.1), rgba(0,184,148,0.08)); }
+        .project:nth-child(3) .project-visual { background: linear-gradient(135deg, rgba(255,107,107,0.1), rgba(238,90,36,0.08)); }
+        .project:nth-child(4) .project-visual { background: linear-gradient(135deg, rgba(255,217,61,0.1), rgba(240,147,43,0.08)); }
+
+        .browser-frame {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #1a1a2e;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .browser-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            background: #0d0d14;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .browser-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .browser-dots span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .browser-dots span:nth-child(1) { background: #ff5f57; }
+        .browser-dots span:nth-child(2) { background: #febc2e; }
+        .browser-dots span:nth-child(3) { background: #28c840; }
+
+        .browser-url {
+            flex: 1;
+            margin-left: 8px;
+            padding: 5px 12px;
+            border-radius: 6px;
+            background: rgba(255,255,255,0.06);
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-family: 'Inter', monospace;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .browser-content {
+            padding: 20px;
+            min-height: 280px;
+        }
+
+        /* Mockup internals */
+        .mock-hero {
+            text-align: center;
+            padding: 20px 16px;
+        }
+
+        .mock-hero h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .mock-hero p {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .mock-btn {
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .mock-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .mock-feature {
+            padding: 10px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.06);
+            text-align: center;
+        }
+
+        .mock-feature .mf-icon { font-size: 1.2rem; margin-bottom: 4px; }
+        .mock-feature .mf-text { font-size: 0.68rem; color: var(--text-muted); }
+
+        /* Agent visual for project 3 */
+        .agent-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding: 0;
+        }
+
+        .agent-card {
+            padding: 16px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.06);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .agent-card:hover {
+            background: rgba(255,107,107,0.08);
+            transform: scale(1.03);
+        }
+
+        .agent-card .emoji { font-size: 1.6rem; margin-bottom: 6px; }
+        .agent-card .name { font-size: 0.82rem; font-weight: 600; color: var(--text); }
+        .agent-card .role { font-size: 0.72rem; color: var(--text-muted); }
+
+        .agent-flow {
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            background: rgba(255,107,107,0.08);
+            border: 1px solid rgba(255,107,107,0.15);
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .agent-flow strong { color: var(--text); }
+
+        /* Tech stack */
+        .tech-section {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 20px;
+        }
+
+        .tech-item {
+            text-align: center;
+            padding: 28px 16px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,0.02);
+            transition: all 0.3s;
+        }
+
+        .tech-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .tech-item .icon { font-size: 2rem; margin-bottom: 12px; }
+        .tech-item .name { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+        .tech-item .desc { font-size: 0.78rem; color: var(--text-muted); }
+
+        /* About */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .about-avatar {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 24px;
+            background: var(--gradient1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            position: relative;
+        }
+
+        .about-avatar::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 26px;
+            background: var(--gradient1);
+            z-index: -1;
+            opacity: 0.3;
+            filter: blur(20px);
+        }
+
+        .about-text h3 { font-size: 1.6rem; margin-bottom: 16px; }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .highlight-card {
+            padding: 20px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+        }
+
+        .highlight-card .value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .highlight-card .label {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* Contact */
+        .cta-section {
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .cta-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 64px 48px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--gradient1);
+        }
+
+        .cta-card h2 { font-size: 2rem; margin-bottom: 16px; }
+
+        .cta-card p {
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border);
+            color: var(--text);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .contact-item:hover {
+            border-color: var(--accent);
+            background: rgba(108,99,255,0.1);
+            transform: translateY(-2px);
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 32px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 900px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+            .hero-text h1 { font-size: 2.4rem; }
+            .hero-text p { margin: 0 auto 30px; }
+            .hero-badges { justify-content: center; }
+            .hero-cta { justify-content: center; }
+            .project-inner,
+            .project-inner.reverse {
+                grid-template-columns: 1fr;
+                direction: ltr;
+            }
+            .project-inner.reverse > * { direction: ltr; }
+            .project-visual { min-height: 320px; }
+            .project-info { padding: 32px; }
+            .about-grid { grid-template-columns: 1fr; gap: 32px; }
+            .about-avatar { max-width: 200px; margin: 0 auto; }
+            .section-header h2 { font-size: 1.8rem; }
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            nav.open .nav-links {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 64px; left: 0; right: 0;
+                background: rgba(10,10,15,0.95);
+                backdrop-filter: blur(20px);
+                padding: 24px;
+                border-bottom: 1px solid var(--border);
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .stat-card { padding: 16px; }
+            .stat-number { font-size: 2rem; }
+            .agent-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+            .about-highlights { grid-template-columns: 1fr; }
+            .hero-text h1 { font-size: 2rem; }
+            .contact-info { flex-direction: column; align-items: center; }
+            .tech-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+            .tech-item { padding: 20px 8px; }
+            .mock-features { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+
+<nav id="navbar">
+    <div class="nav-inner">
+        <div class="logo">N. Portfolio</div>
+        <ul class="nav-links">
+            <li><a href="#projects">Проекты</a></li>
+            <li><a href="#tech">Технологии</a></li>
+            <li><a href="#about">Обо мне</a></li>
+            <li><a href="#contact">Контакты</a></li>
+        </ul>
+        <div class="hamburger" onclick="document.getElementById('navbar').classList.toggle('open')">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badges">
+                    <span class="badge accent">Claude AI</span>
+                    <span class="badge">Веб-разработка</span>
+                    <span class="badge">PWA</span>
+                    <span class="badge">ИИ-агенты</span>
+                </div>
+                <h1>Создаю цифровые<br>продукты с <span>искусственным интеллектом</span></h1>
+                <p>Сайты, PWA-приложения и мультиагентные системы, которые решают реальные задачи бизнеса и приносят пользу людям.</p>
+                <div class="hero-cta">
+                    <a href="#projects" class="btn btn-primary">Смотреть проекты &#8595;</a>
+                    <a href="#contact" class="btn btn-secondary">Связаться</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">&#128187;</div>
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">Проекта</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">&#129302;</div>
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">ИИ-агентов</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">&#127760;</div>
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Сайта онлайн</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">&#9889;</div>
+                        <div class="stat-number">PWA</div>
+                        <div class="stat-label">Приложение</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="section-label purple">Портфолио</span>
+            <h2>Мои проекты</h2>
+            <p>Каждый проект решает реальную задачу и ориентирован на конкретную аудиторию</p>
+        </div>
+
+        <!-- Project 1: Нутрициолог -->
+        <div class="project fade-in" id="project-1">
+            <div class="project-card">
+                <div class="project-inner">
+                    <div class="project-info">
+                        <div class="project-number">Проект 01</div>
+                        <h3>Нутрициолог</h3>
+                        <p class="project-desc">Лендинг-сайт для подбора сбалансированного рациона питания из доступных продуктов. Калькулятор КБЖУ, персональная анкета, готовое меню на неделю.</p>
+                        <div class="project-result">&#127919; Помогает людям составить рацион здорового питания от 300 руб./день с учётом бюджета и здоровья</div>
+                        <div class="project-tags">
+                            <span class="tag">HTML / CSS / JS</span>
+                            <span class="tag">Netlify</span>
+                            <span class="tag">Адаптивный</span>
+                            <span class="tag">Калькулятор</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://nutritio1.netlify.app/" target="_blank" rel="noopener" class="project-link primary">&#127760; Открыть сайт</a>
+                        </div>
+                    </div>
+                    <div class="project-visual">
+                        <div class="browser-frame">
+                            <div class="browser-bar">
+                                <div class="browser-dots"><span></span><span></span><span></span></div>
+                                <div class="browser-url">&#128274; nutritio1.netlify.app</div>
+                            </div>
+                            <div class="browser-content">
+                                <div class="mock-hero">
+                                    <h4 style="color: #a5e6d0;">&#127807; Нутрициолог</h4>
+                                    <p>Здоровое питание доступно каждому. Персональный подбор рациона для жителей России.</p>
+                                    <span class="mock-btn" style="background: var(--gradient2);">Заполнить анкету</span>
+                                </div>
+                                <div class="mock-features">
+                                    <div class="mock-feature">
+                                        <div class="mf-icon">&#127858;</div>
+                                        <div class="mf-text">Персональная анкета</div>
+                                    </div>
+                                    <div class="mock-feature">
+                                        <div class="mf-icon">&#129518;</div>
+                                        <div class="mf-text">Калькулятор КБЖУ</div>
+                                    </div>
+                                    <div class="mock-feature">
+                                        <div class="mf-icon">&#128176;</div>
+                                        <div class="mf-text">от 300 руб./день</div>
+                                    </div>
+                                    <div class="mock-feature">
+                                        <div class="mf-icon">&#128203;</div>
+                                        <div class="mf-text">Меню на неделю</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 2: Золотые годы -->
+        <div class="project fade-in" id="project-2">
+            <div class="project-card">
+                <div class="project-inner reverse">
+                    <div class="project-info">
+                        <div class="project-number">Проект 02</div>
+                        <h3>Золотые годы</h3>
+                        <p class="project-desc">Информационный портал для пенсионеров. Автоматически определяет город и показывает ближайшие поликлиники, аптеки, соцслужбы. Трекер лекарств и журнал здоровья.</p>
+                        <div class="project-result">&#127775; Помогает пенсионерам быстро найти нужные сервисы в своём городе и вести учёт здоровья</div>
+                        <div class="project-tags">
+                            <span class="tag">HTML / CSS / JS</span>
+                            <span class="tag">Netlify</span>
+                            <span class="tag">Геолокация</span>
+                            <span class="tag">LocalStorage</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://your-golden-years.netlify.app/" target="_blank" rel="noopener" class="project-link primary">&#127760; Открыть сайт</a>
+                        </div>
+                    </div>
+                    <div class="project-visual">
+                        <div class="browser-frame">
+                            <div class="browser-bar">
+                                <div class="browser-dots"><span></span><span></span><span></span></div>
+                                <div class="browser-url">&#128274; your-golden-years.netlify.app</div>
+                            </div>
+                            <div class="browser-content">
+                                <div class="mock-hero">
+                                    <h4 style="color: #ffd93d;">&#127774; Золотые годы</h4>
+                                    <p>Полезная информация для пенсионеров. Сервисы вашего города, здоровье, льготы.</p>
+                                    <span class="mock-btn" style="background: var(--gradient4);">Найти рядом</span>
+                                </div>
+                                <div class="mock-features">
+                                    <div class="mock-feature">
+                                        <div class="mf-icon">&#127975;</div>
+                                        <div class="mf-text">Геолокация сервисов</div>
+                                    </div>
+                                    <div class="mock-feature">
+                                        <div class="mf-icon">&#128138;</div>
+                                        <div class="mf-text">Трекер лекарств</div>
+                                    </div>
+                                    <div class="mock-feature">
+                                        <div class="mf-icon">&#128202;</div>
+                                        <div class="mf-text">Журнал здоровья</div>
+                                    </div>
+                                    <div class="mock-feature">
+                                        <div class="mf-icon">&#128209;</div>
+                                        <div class="mf-text">Инструкции по льготам</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 3: Система ИИ-агентов -->
+        <div class="project fade-in" id="project-3">
+            <div class="project-card">
+                <div class="project-inner">
+                    <div class="project-info">
+                        <div class="project-number">Проект 03</div>
+                        <h3>Система ИИ-агентов</h3>
+                        <p class="project-desc">Мультиагентная система из 5 специализированных ИИ-агентов на базе Claude.ai. Агенты связаны общей ДНК-памятью, могут работать в цепочке и маршрутизируются Диспетчером.</p>
+                        <div class="project-result">&#128161; Автоматизирует рутинные задачи: разбор почты, написание текстов, контент для соцсетей, анализ здоровья</div>
+                        <div class="project-tags">
+                            <span class="tag">Claude.ai Pro</span>
+                            <span class="tag">Мультиагенты</span>
+                            <span class="tag">Gmail API</span>
+                            <span class="tag">ДНК-память</span>
+                        </div>
+                        <div class="project-links">
+                            <span class="project-link primary" style="cursor: default;">&#129302; Реализовано в Claude.ai</span>
+                        </div>
+                    </div>
+                    <div class="project-visual">
+                        <div class="browser-frame">
+                            <div class="browser-bar">
+                                <div class="browser-dots"><span></span><span></span><span></span></div>
+                                <div class="browser-url">&#129302; claude.ai &mdash; 5 projects</div>
+                            </div>
+                            <div class="browser-content" style="padding: 16px;">
+                                <div class="agent-grid">
+                                    <div class="agent-card">
+                                        <div class="emoji">&#127973;</div>
+                                        <div class="name">Домашний доктор</div>
+                                        <div class="role">Анализ здоровья</div>
+                                    </div>
+                                    <div class="agent-card">
+                                        <div class="emoji">&#128203;</div>
+                                        <div class="name">Секретарь</div>
+                                        <div class="role">Почта + Gmail</div>
+                                    </div>
+                                    <div class="agent-card">
+                                        <div class="emoji">&#9997;&#65039;</div>
+                                        <div class="name">Копирайтер</div>
+                                        <div class="role">Тексты и статьи</div>
+                                    </div>
+                                    <div class="agent-card">
+                                        <div class="emoji">&#128241;</div>
+                                        <div class="name">СММ-специалист</div>
+                                        <div class="role">Контент для соцсетей</div>
+                                    </div>
+                                </div>
+                                <div class="agent-flow">
+                                    &#128256; <strong>Диспетчер</strong> &mdash; маршрутизация задач &#8594; цепочки агентов &#8594; результат
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 4: Домашний доктор PWA -->
+        <div class="project fade-in" id="project-4">
+            <div class="project-card">
+                <div class="project-inner reverse">
+                    <div class="project-info">
+                        <div class="project-number">Проект 04</div>
+                        <h3>Мой домашний доктор</h3>
+                        <p class="project-desc">PWA веб-приложение &mdash; персональный медицинский ИИ-консультант для всей семьи. Анализ симптомов, расшифровка анализов, подбор специалиста, дневник здоровья.</p>
+                        <div class="project-result">&#128150; Доступен 24/7 как приложение на телефоне. Особый фокус на пациентах старшего возраста</div>
+                        <div class="project-tags">
+                            <span class="tag">PWA</span>
+                            <span class="tag">Claude API</span>
+                            <span class="tag">Haiku</span>
+                            <span class="tag">Render.com</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://my-home-doctor.onrender.com" target="_blank" rel="noopener" class="project-link primary">&#127760; Открыть приложение</a>
+                        </div>
+                    </div>
+                    <div class="project-visual">
+                        <div class="browser-frame">
+                            <div class="browser-bar">
+                                <div class="browser-dots"><span></span><span></span><span></span></div>
+                                <div class="browser-url">&#128274; my-home-doctor.onrender.com</div>
+                            </div>
+                            <div class="browser-content">
+                                <div class="mock-hero">
+                                    <h4 style="color: #ffd93d;">&#129657; Мой домашний доктор</h4>
+                                    <p>Персональный медицинский ИИ-консультант. Анализ симптомов, расшифровка анализов, дневник здоровья.</p>
+                                    <span class="mock-btn" style="background: var(--gradient3);">Начать консультацию</span>
+                                </div>
+                                <div class="mock-features">
+                                    <div class="mock-feature">
+                                        <div class="mf-icon">&#129657;</div>
+                                        <div class="mf-text">Анализ симптомов</div>
+                                    </div>
+                                    <div class="mock-feature">
+                                        <div class="mf-icon">&#128300;</div>
+                                        <div class="mf-text">Расшифровка анализов</div>
+                                    </div>
+                                    <div class="mock-feature">
+                                        <div class="mf-icon">&#128467;&#65039;</div>
+                                        <div class="mf-text">Дневник здоровья</div>
+                                    </div>
+                                    <div class="mock-feature">
+                                        <div class="mf-icon">&#128680;</div>
+                                        <div class="mf-text">Экстренная помощь</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Tech Stack -->
+<section id="tech" class="tech-section">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="section-label purple">Стек</span>
+            <h2>Технологии и инструменты</h2>
+            <p>Инструменты, которые я использую в разработке</p>
+        </div>
+        <div class="tech-grid fade-in">
+            <div class="tech-item">
+                <div class="icon">&#129302;</div>
+                <div class="name">Claude AI</div>
+                <div class="desc">ИИ-ассистент</div>
+            </div>
+            <div class="tech-item">
+                <div class="icon">&#128296;</div>
+                <div class="name">HTML / CSS</div>
+                <div class="desc">Вёрстка</div>
+            </div>
+            <div class="tech-item">
+                <div class="icon">&#9889;</div>
+                <div class="name">JavaScript</div>
+                <div class="desc">Логика</div>
+            </div>
+            <div class="tech-item">
+                <div class="icon">&#128225;</div>
+                <div class="name">PWA</div>
+                <div class="desc">Приложения</div>
+            </div>
+            <div class="tech-item">
+                <div class="icon">&#128640;</div>
+                <div class="name">Netlify</div>
+                <div class="desc">Хостинг</div>
+            </div>
+            <div class="tech-item">
+                <div class="icon">&#9729;&#65039;</div>
+                <div class="name">Render</div>
+                <div class="desc">Бэкенд</div>
+            </div>
+            <div class="tech-item">
+                <div class="icon">&#128268;</div>
+                <div class="name">API</div>
+                <div class="desc">Интеграции</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About -->
+<section id="about">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="section-label purple">Автор</span>
+            <h2>Обо мне</h2>
+        </div>
+        <div class="about-grid fade-in">
+            <div class="about-avatar">&#128104;&#8205;&#128187;</div>
+            <div class="about-text">
+                <h3>Николай</h3>
+                <p>Разработчик ИИ-решений и веб-сервисов. Создаю сайты, PWA-приложения и мультиагентные системы на базе Claude AI. Прошёл обучение в онлайн-школе «Оператор Claude».</p>
+                <p>Мои проекты ориентированы на реальные потребности людей: доступное здоровое питание, помощь пенсионерам, медицинские ИИ-консультации. Каждый проект решает конкретную задачу и приносит практическую пользу.</p>
+                <p>Открыт к сотрудничеству &mdash; помогу автоматизировать процессы, создать сайт или ИИ-помощника для вашего бизнеса.</p>
+                <div class="about-highlights">
+                    <div class="highlight-card">
+                        <div class="value">4</div>
+                        <div class="label">Завершённых проекта</div>
+                    </div>
+                    <div class="highlight-card">
+                        <div class="value">3</div>
+                        <div class="label">Сайта в продакшене</div>
+                    </div>
+                    <div class="highlight-card">
+                        <div class="value">5</div>
+                        <div class="label">ИИ-агентов создано</div>
+                    </div>
+                    <div class="highlight-card">
+                        <div class="value">2026</div>
+                        <div class="label">Год старта</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="cta-section">
+    <div class="container">
+        <div class="cta-card fade-in">
+            <h2>Готов к новым проектам</h2>
+            <p>Нужен сайт, приложение или ИИ-решение для бизнеса? Свяжитесь со мной &mdash; обсудим задачу и подберём лучшее решение.</p>
+            <div class="contact-info">
+                <a href="mailto:kolia_2591@proton.me" class="contact-item">
+                    &#9993;&#65039; kolia_2591@proton.me
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 Николай. Все проекты созданы при обучении в онлайн-школе &laquo;Оператор Claude&raquo;.</p>
+    </div>
+</footer>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', e => {
+            e.preventDefault();
+            const target = document.querySelector(link.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+                document.getElementById('navbar').classList.remove('open');
+            }
+        });
+    });
+
+    function animateCounters() {
+        document.querySelectorAll('.stat-number').forEach(counter => {
+            const num = parseInt(counter.textContent);
+            if (isNaN(num)) return;
+            let current = 0;
+            const step = Math.max(1, Math.floor(num / 30));
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= num) { current = num; clearInterval(timer); }
+                counter.textContent = current;
+            }, 40);
+        });
+    }
+
+    const heroObserver = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) { animateCounters(); heroObserver.disconnect(); }
+    });
+    heroObserver.observe(document.querySelector('.stats-grid'));
+</script>
+
+</body>
+</html>
